@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<style>
+  :root {
+    --bg-color: #f4f6f9;
+    --text-color: #222;
+    --card-bg: #fff;
+    --header-bg: #007bff;
+    --sidebar-bg: #333;
+    --sidebar-text: #fff;
+  }
+  [data-theme="dark"] {
+    --bg-color: #181818;
+    --text-color: #f1f1f1;
+    --card-bg: #242424;
+    --header-bg: #444;
+    --sidebar-bg: #000;
+    --sidebar-text: #bbb;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    display: grid;
+    grid-template-areas:
+      "header header"
+      "sidebar main";
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: 60px 1fr;
+    height: 100vh;
+  }
+
+  header {
+    grid-area: header;
+    background: var(--header-bg);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+  }
+
+  .sidebar {
+    grid-area: sidebar;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    padding: 20px;
+  }
+  .sidebar a {
+    display: block;
+    color: inherit;
+    margin: 10px 0;
+    text-decoration: none;
+  }
+
+  main {
+    grid-area: main;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+  }
+  .card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .activity {
+    margin-top: 20px;
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  /* Responsive */
+  @media(max-width:768px) {
+    body {
+      grid-template-areas:
+        "header"
+        "main"
+        "sidebar";
+      grid-template-columns: 1fr;
+      grid-template-rows: 60px 1fr auto;
+    }
+    .sidebar {
+      display: flex;
+      justify-content: space-around;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>Dashboard</h2>
+  <button onclick="toggleTheme()">🌙/☀️</button>
+</header>
+
+<div class="sidebar">
+  <h3>Menu</h3>
+  <a href="#">Overview</a>
+  <a href="#">Users</a>
+  <a href="#">Settings</a>
+</div>
+
+<main>
+  <h2>Welcome, Admin</h2>
+  <div class="cards">
+    <div class="card">Users: 120</div>
+    <div class="card">Revenue: ₹50,000</div>
+    <div class="card">Orders: 230</div>
+  </div>
+
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Status</th></tr>
+    <tr><td>1</td><td>John Doe</td><td>Active</td></tr>
+    <tr><td>2</td><td>Jane Smith</td><td>Inactive</td></tr>
+  </table>
+
+  <div class="activity">
+    <h3>Recent Activity</h3>
+    <p>User John added a new order.</p>
+    <p>User Jane updated her profile.</p>
+  </div>
+</main>
+
+<script>
+function toggleTheme() {
+  document.body.dataset.theme =
+    document.body.dataset.theme === "dark" ? "light" : "dark";
+}
+</script>
+
+</body>
+</html>
